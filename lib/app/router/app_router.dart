@@ -494,6 +494,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 String _initialLocation(AppDestination destination) => switch (destination) {
   AppDestination.rule34video => '/',
   AppDestination.hanime => '/hanime',
+  AppDestination.adult => '/adult',
   AppDestination.library => '/library',
   AppDestination.profile => '/profile',
 };
