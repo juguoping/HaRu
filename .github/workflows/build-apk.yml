@@ -16,6 +16,19 @@ jobs:
           channel: stable
           flutter-version: any
           cache: true
+      - name: signing
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/haru.jks" \
+            -storepass harupass -keypass harupass -alias haru \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=HaRu Fork,O=Local,C=CN"
+          cat > android/key.properties <<EOF
+          storeFile=$RUNNER_TEMP/haru.jks
+          storePassword=harupass
+          keyAlias=haru
+          keyPassword=harupass
+          EOF
+          cat android/key.properties
       - name: pub get
         run: flutter pub get
       - name: build
