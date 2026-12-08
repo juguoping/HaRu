@@ -73,6 +73,7 @@ class _Flule34AppState extends ConsumerState<Flule34App> {
 bool _showsBottomNavigation(String path) {
   return path == '/' ||
       path == '/hanime' ||
+      path == '/adult' ||
       path == '/library' ||
       path.startsWith('/library/') ||
       path == '/profile' ||
