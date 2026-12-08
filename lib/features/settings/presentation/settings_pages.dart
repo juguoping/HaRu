@@ -189,6 +189,7 @@ class _OrderEditor<T> extends StatelessWidget {
 String _destinationLabel(AppDestination value) => switch (value) {
   AppDestination.rule34video => 'R34V',
   AppDestination.hanime => 'Hanime',
+  AppDestination.adult => '真人',
   AppDestination.library => '媒体库',
   AppDestination.profile => '我的',
 };
@@ -196,6 +197,7 @@ String _destinationLabel(AppDestination value) => switch (value) {
 IconData _destinationIcon(AppDestination value) => switch (value) {
   AppDestination.rule34video => Icons.play_circle_outline,
   AppDestination.hanime => Icons.movie_outlined,
+  AppDestination.adult => Icons.videocam_outlined,
   AppDestination.library => Icons.video_library_outlined,
   AppDestination.profile => Icons.person_outline,
 };
