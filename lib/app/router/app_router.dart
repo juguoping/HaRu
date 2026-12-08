@@ -13,6 +13,7 @@ import '../../features/discover/rankings_page.dart';
 import '../../features/downloads/presentation/downloads_list.dart';
 import '../../features/hanime/hanime_library_pages.dart';
 import '../../features/home/hanime_home_page.dart';
+import '../../features/adult/adult_web_page.dart';
 import '../../features/home/home_page.dart';
 import '../../features/library/library_page.dart';
 import '../../features/library/local_library_page.dart';
@@ -38,6 +39,7 @@ import 'route_names.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final _homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'home');
 final _hanimeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'hanime');
+final _adultNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'adult');
 final _libraryNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'library');
 final _profileNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'profile');
 final appRouteObserver = RouteObserver<PageRoute<dynamic>>();
@@ -89,6 +91,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 name: AppRouteNames.hanimeHome,
                 builder: (context, state) =>
                     scrollablePage(state, HanimeHomePage(api: api)),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            navigatorKey: _adultNavigatorKey,
+            routes: [
+              GoRoute(
+                path: '/adult',
+                name: AppRouteNames.adult,
+                builder: (context, state) => const AdultWebPage(),
               ),
             ],
           ),
