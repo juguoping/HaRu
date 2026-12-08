@@ -98,8 +98,9 @@ class _AppShellState extends ConsumerState<AppShell> {
 int _branchIndex(AppDestination destination) => switch (destination) {
   AppDestination.rule34video => 0,
   AppDestination.hanime => 1,
-  AppDestination.library => 2,
-  AppDestination.profile => 3,
+  AppDestination.adult => 2,
+  AppDestination.library => 3,
+  AppDestination.profile => 4,
 };
 
 NavigationDestination _destination(
@@ -123,6 +124,11 @@ NavigationDestination _destination(
       isSelected: true,
     ),
     label: 'Hanime',
+  ),
+  AppDestination.adult => NavigationDestination(
+    icon: const Icon(Icons.videocam_outlined),
+    selectedIcon: const Icon(Icons.videocam),
+    label: context.uiText('真人'),
   ),
   AppDestination.library => NavigationDestination(
     icon: const Icon(Icons.video_library_outlined),
