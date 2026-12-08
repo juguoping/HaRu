@@ -85,7 +85,7 @@ enum UpdateChannel {
   final String label;
 }
 
-enum AppDestination { rule34video, hanime, library, profile }
+enum AppDestination { rule34video, hanime, library, profile, adult }
 
 enum LibraryScopePreference { local, rule34video, hanime }
 
@@ -155,6 +155,7 @@ final class AppSettings {
     navigationOrder: <AppDestination>[
       AppDestination.rule34video,
       AppDestination.hanime,
+      AppDestination.adult,
       AppDestination.library,
       AppDestination.profile,
     ],
