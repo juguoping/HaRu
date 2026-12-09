@@ -86,7 +86,9 @@ class MadouApi {
   /// 但去掉尺寸后缀就是原图，实测 200 / 135KB，比缩略图清晰得多。
   String _bigCover(String url) {
     if (url.isEmpty) return '';
-    return url.replaceFirst(RegExp(r'-\d+x\d+(\.[A-Za-z]+)$'), r'$1');
+    final m = RegExp(r'-\d+x\d+(\.[A-Za-z]+)$').firstMatch(url);
+    if (m == null) return url;
+    return url.replaceRange(m.start, m.end, m.group(1)!);
   }
 
   /// 详情：标题、封面、标签，以及播放用的 share id。
