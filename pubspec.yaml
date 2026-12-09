@@ -44,6 +44,7 @@ dependencies:
   background_downloader: ^9.5.7
   dio: ^5.10.0
   crypto: ^3.0.7
+  pointycastle: ^3.9.1
   cookie_jar: ^4.0.9
   dio_cookie_manager: ^3.4.0
   drift: 2.34.0
