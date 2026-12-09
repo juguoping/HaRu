@@ -13,7 +13,7 @@ import '../../features/discover/rankings_page.dart';
 import '../../features/downloads/presentation/downloads_list.dart';
 import '../../features/hanime/hanime_library_pages.dart';
 import '../../features/home/hanime_home_page.dart';
-import '../../features/adult/adult_web_page.dart';
+import '../../features/adult/adult_home_page.dart';
 import '../../features/home/home_page.dart';
 import '../../features/library/library_page.dart';
 import '../../features/library/local_library_page.dart';
@@ -100,7 +100,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/adult',
                 name: AppRouteNames.adult,
-                builder: (context, state) => const AdultWebPage(),
+                builder: (context, state) => const AdultHomePage(),
               ),
             ],
           ),
