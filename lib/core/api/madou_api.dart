@@ -82,9 +82,12 @@ class MadouApi {
     return out;
   }
 
-  /// 列表给的是 240x180 缩略图，换成 720x540 更清晰；换不了就用原图。
-  String _bigCover(String url) =>
-      url.isEmpty ? '' : url.replaceAll('-240x180', '-720x540');
+  /// 列表给的是 240x180 缩略图，站点没有更大尺寸（-720x540 是 404），
+  /// 但去掉尺寸后缀就是原图，实测 200 / 135KB，比缩略图清晰得多。
+  String _bigCover(String url) {
+    if (url.isEmpty) return '';
+    return url.replaceFirst(RegExp(r'-\d+x\d+(\.[A-Za-z]+)$'), r'$1');
+  }
 
   /// 详情：标题、封面、标签，以及播放用的 share id。
   Future<MadouDetail> loadDetail(String url) async {
