@@ -2,6 +2,7 @@ import 'package:better_player_plus/better_player_plus.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/api/madou_api.dart';
+import '../../core/api/madou_downloader.dart';
 import 'adult_web_page.dart';
 
 /// 真人内容页（原生）。
@@ -281,6 +282,11 @@ class _MadouDetailPageState extends State<MadouDetailPage> {
   MadouDetail? _detail;
   String? _error;
   BetterPlayerController? _player;
+  final _downloader = MadouHlsDownloader();
+  double? _dlProgress;
+  String _dlStage = '';
+  bool _dlBusy = false;
+  String? _dlSavedPath;
 
   @override
   void initState() {
@@ -335,6 +341,48 @@ class _MadouDetailPageState extends State<MadouDetailPage> {
     }
   }
 
+  Future<void> _download() async {
+    final detail = _detail;
+    if (detail == null || detail.shareId == null || _dlBusy) return;
+    setState(() {
+      _dlBusy = true;
+      _dlProgress = 0;
+      _dlStage = '准备中';
+      _error = null;
+      _dlSavedPath = null;
+    });
+    try {
+      final url = await widget.api.resolveStream(detail.shareId!);
+      if (url == null) throw const MadouDownloadException('取不到播放地址');
+      final file = await _downloader.download(
+        m3u8Url: url,
+        title: detail.title,
+        onProgress: (p, stage) {
+          if (!mounted) return;
+          setState(() {
+            _dlProgress = p;
+            _dlStage = stage;
+          });
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _dlBusy = false;
+        _dlProgress = 1;
+        _dlStage = '已保存';
+        _dlSavedPath = file.path;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _dlBusy = false;
+        _dlProgress = null;
+        _dlStage = '';
+        _error = '$e';
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -347,6 +395,17 @@ class _MadouDetailPageState extends State<MadouDetailPage> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          IconButton(
+            tooltip: _dlBusy ? '下载中' : '下载',
+            icon: _dlBusy
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.download_outlined),
+            onPressed: _dlBusy ? null : _download,
+          ),
           if (detail?.shareId != null)
             IconButton(
               tooltip: '重新取流',
@@ -398,6 +457,20 @@ class _MadouDetailPageState extends State<MadouDetailPage> {
                         ),
                     ],
                   ),
+                if (_dlProgress != null) ...[
+                  const SizedBox(height: 12),
+                  LinearProgressIndicator(
+                    value: _dlProgress == 1 ? 1 : _dlProgress,
+                    minHeight: 4,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _dlSavedPath != null
+                        ? '已保存：$_dlSavedPath'
+                        : '$_dlStage  ${(_dlProgress! * 100).toStringAsFixed(0)}%',
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 if (_error != null)
                   Text(
